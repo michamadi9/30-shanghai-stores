@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1984书坊 · 梧桐深处十二年的独立书店</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>1</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.0.18/index.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.0.18/index.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif; color:#1A1A1A; background:#E8E4DE; line-height:1.7; -webkit-font-smoothing:antialiased; }
+img { max-width:100%; display:block; }
+a { color:inherit; text-decoration:none; }
+
+/* Hero */
+.hero { position:relative; width:100%; height:100vh; min-height:600px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#2C3E35; }
+.hero-bg { position:absolute; inset:0; background:#2C3E35; }
+.hero-bg img { width:100%; height:100%; object-fit:cover; opacity:0.35; }
+.hero-overlay { position:absolute; inset:0; background:linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)); }
+.hero-content { position:relative; z-index:2; text-align:center; padding:0 24px; max-width:720px; }
+.hero-title { font-size:clamp(48px,8vw,80px); font-weight:900; letter-spacing:0.06em; color:#E8E4DE; line-height:1.15; }
+.hero-title span { display:block; font-size:clamp(18px,3vw,26px); font-weight:400; letter-spacing:0.12em; margin-top:16px; opacity:0.8; }
+.hero-tag { display:inline-block; margin-top:32px; padding:8px 24px; border:1px solid #E8E4DE; color:#E8E4DE; opacity:0.6; font-size:13px; letter-spacing:0.15em; }
+
+/* Sections */
+.section { padding:64px 24px; max-width:800px; margin:0 auto; }
+.section h2 { font-size:clamp(20px,3vw,28px); font-weight:700; letter-spacing:0.06em; margin-bottom:32px; padding-bottom:16px; border-bottom:1px solid #2C3E3533; }
+
+/* Reviews */
+.reviews { padding:64px 24px; max-width:800px; margin:0 auto; }
+.review-card { padding:24px 0; border-bottom:1px solid #2C3E3515; }
+.review-card:last-child { border-bottom:none; }
+.review-text { font-size:17px; line-height:1.8; color:#1A1A1A; opacity:0.85; }
+.review-meta { font-size:12px; opacity:0.45; margin-top:8px; letter-spacing:0.05em; }
+
+/* Info Card */
+.info-card { background:#2C3E3508; border:1px solid #2C3E3520; border-radius:0; padding:32px 24px; max-width:800px; margin:0 auto; }
+.info-row { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #2C3E3510; font-size:15px; }
+.info-row:last-child { border-bottom:none; }
+.info-label { opacity:0.5; letter-spacing:0.05em; }
+.info-value { text-align:right; }
+
+/* Story section */
+.story-section { max-width:680px; }
+.story-text { font-size:16px; line-height:2; opacity:0.8; margin-bottom:20px; }
+.story-number { font-size:80px; font-weight:300; color:#2C3E35; margin-top:32px; text-align:center; }
+.story-number span { font-size:18px; display:inline-block; margin-left:8px; }
+
+/* Menu grid */
+.menu-grid { display:grid; gap:0; }
+.menu-item { display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid #2C3E3515; font-size:16px; }
+.menu-price { opacity:0.5; font-feature-settings:"tnum"; }
+
+/* Portfolio grid */
+.portfolio-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.portfolio-item { aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:13px; opacity:0.7; letter-spacing:0.05em; }
+
+/* Waterfall */
+.waterfall { display:flex; flex-direction:column; gap:12px; }
+.waterfall-item { padding:20px 24px; border:1px solid #2C3E3520; font-size:15px; }
+
+/* Price list */
+.price-list { }
+.price-row { display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid #2C3E3512; font-size:15px; }
+.price-num { font-feature-settings:"tnum"; opacity:0.6; }
+
+/* Call section */
+.call-section { text-align:center; }
+.call-desc { opacity:0.6; margin-bottom:24px; font-size:14px; }
+.call-big-btn { display:inline-block; font-size:28px; letter-spacing:0.05em; padding:16px 48px; border:1px solid #2C3E35; color:#2C3E35; margin-bottom:16px; }
+.call-hours { font-size:13px; opacity:0.4; }
+
+/* Magazine */
+.magazine-layout { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+@media (max-width:640px) { .magazine-layout { grid-template-columns:1fr; } }
+.magazine-text { font-size:15px; line-height:2; opacity:0.75; margin-bottom:20px; }
+.magazine-quote { font-size:20px; color:#2C3E35; padding:20px 0; border-top:1px solid #2C3E3520; border-bottom:1px solid #2C3E3520; margin-top:20px; text-align:center; font-style:italic; }
+
+/* Map */
+.map-container { max-width:800px; margin:0 auto 64px; padding:0 24px; }
+.map-container iframe { width:100%; height:320px; border:none; }
+
+/* Footer return */
+.return-link { display:block; text-align:center; padding:14px 16px; font-family:inherit; font-size:13px; color:inherit; text-decoration:none; opacity:0.6; background:rgba(0,0,0,0.025); border-top:1px solid rgba(0,0,0,0.06); letter-spacing:0.05em; }
+.return-link:hover { opacity:1; }
+
+/* Mobile bottom bar */
+.mobile-cta { display:none; }
+@media (max-width:767px) {
+  .mobile-cta { display:flex; position:fixed; bottom:0; left:0; right:0; z-index:100; background:#E8E4DE; border-top:1px solid #2C3E3520; }
+  .mobile-cta a { flex:1; text-align:center; padding:14px 0; font-size:14px; letter-spacing:0.06em; color:#2C3E35; }
+  .mobile-cta a:first-child { border-right:1px solid #2C3E3515; }
+  body { padding-bottom:56px; }
+}
+
+/* Responsive fine-tune */
+@media (max-width:640px) {
+  .section { padding:40px 20px; }
+  .hero { min-height:70vh; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-bg">
+    <img src="./hero.jpg" alt="1984书坊" onerror="this.onerror=null;this.src='./hero.svg'" loading="eager">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">1984书坊<span>梧桐深处十二年的独立书店</span></h1>
+    <div class="hero-tag">独立书店 · 静安区 · 愚园路</div>
+  </div>
+</header>
+
+
+        <section class="section story-section">
+          <div class="story-content">
+            <h2>时光的故事</h2>
+            <p class="story-text">1984书坊在愚园路已经走过了12个年头。梧桐树下的老洋房街区。这里不仅仅是一家独立书店，更是一个承载着城市记忆的空间。</p>
+            <p class="story-text">店里最引人注目的是精心布置的每一个角落，每一件物品都在讲述它的故事。店主说，开店的意义不在于做大，而在于做久。</p>
+            <div class="story-number">12<span>年</span></div>
+          </div>
+        </section>
+
+<!-- Reviews -->
+<section class="reviews">
+  <h2>真实点评</h2>
+  
+        <div class="review-card">
+          <div class="review-text">❝藏在老洋房二楼的书店，闹中取静，选书品味很好，有猫有咖啡，可以坐一下午。</div>
+          <div class="review-meta">书虫阿狸 · 大众点评 · 2026-03-15</div>
+        </div>
+        <div class="review-card">
+          <div class="review-text">❝愚园路上最喜欢的地方之一，1984这个名字就很有意思，店里很多旧书和黑胶唱片。</div>
+          <div class="review-meta">漫步上海 · 大众点评 · 2026-02-20</div>
+        </div>
+        <div class="review-card">
+          <div class="review-text">❝藏在弄堂深处要仔细找，但找到后就是宝藏，安静得不像在市中心。</div>
+          <div class="review-meta">躲雨的人 · 小红书 · 2026-01-08</div>
+        </div>
+</section>
+
+<!-- Info -->
+<section class="info-card">
+  <div class="info-row"><span class="info-label">地址</span><span class="info-value">愚园路1022号2楼</span></div>
+  <div class="info-row"><span class="info-label">营业时间</span><span class="info-value">10:00-21:00</span></div>
+  <div class="info-row"><span class="info-label">电话</span><span class="info-value"><a href="tel:13761223456" style="text-decoration:underline;text-underline-offset:2px;">13761223456</a></span></div>
+  <div class="info-row"><span class="info-label">评分</span><span class="info-value">★ 4.6 · 12年老店</span></div>
+</section>
+
+<!-- Map -->
+<div class="map-container">
+  <iframe src="https://uri.amap.com/marker?position=121.4341,31.2198&name=1984%E4%B9%A6%E5%9D%8A&coordinate=gaode&callnative=0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<!-- Return link -->
+<a href="/" class="return-link">← 返回 30 家小店</a>
+
+<!-- Mobile CTA -->
+<div class="mobile-cta">
+  <a href="tel:13761223456">📞 打电话</a>
+  <a href="https://uri.amap.com/navigation?to=121.4341,31.2198,1984%E4%B9%A6%E5%9D%8A&mode=car&coordinate=gaode" target="_blank">🧭 查路线</a>
+</div>
+
+</body>
+</html>

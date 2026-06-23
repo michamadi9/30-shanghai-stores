@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30 家上海小店</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>沪</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.0.18/index.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.0.18/index.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Serif SC','Songti SC',serif; color:#1A1A1A; background:#FAFAF7; -webkit-font-smoothing:antialiased; }
+
+/* Hero */
+.site-hero { padding:80px 24px 48px; text-align:center; }
+.site-hero h1 { font-size:clamp(48px,8vw,96px); font-weight:900; letter-spacing:0.08em; line-height:1.15; color:#1A1A1A; }
+.site-hero h1 span { font-family:'Noto Sans SC','PingFang SC',sans-serif; display:block; font-size:clamp(16px,2.5vw,22px); font-weight:400; letter-spacing:0.12em; color:#5A4A3A; margin-top:12px; }
+.site-hero .timestamp { font-family:'Noto Sans SC','PingFang SC',sans-serif; font-size:13px; color:#5A4A3A; opacity:0.5; margin-top:24px; letter-spacing:0.15em; }
+
+/* Filters */
+.filters { max-width:1200px; margin:0 auto; padding:0 24px 24px; }
+.filter-section { margin-bottom:12px; }
+.filter-section:last-child { margin-bottom:24px; }
+.filter-label { font-family:'Noto Sans SC',sans-serif; font-size:12px; opacity:0.4; margin-bottom:8px; letter-spacing:0.1em; }
+.chip-group { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { font-family:'Noto Sans SC','PingFang SC',sans-serif; font-size:13px; padding:6px 16px; background:transparent; border:1px solid #D0CEC6; color:#5A4A3A; cursor:pointer; transition:all 0.15s; }
+.chip:hover { border-color:#5A4A3A; }
+.chip.active { background:#1A1A1A; border-color:#1A1A1A; color:#FAFAF7; }
+.chip-reset { font-family:'Noto Sans SC',sans-serif; font-size:12px; padding:6px 12px; background:none; border:none; color:#5A4A3A; opacity:0.4; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+.chip-reset:hover { opacity:1; }
+.filter-count { font-family:'Noto Sans SC',sans-serif; font-size:13px; color:#5A4A3A; opacity:0.5; margin-top:12px; }
+
+/* Card grid */
+.gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; max-width:1200px; margin:0 auto; padding:0; background:#E0DDD4; }
+@media (max-width:1024px) { .gallery { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:640px) { .gallery { grid-template-columns:1fr; } }
+
+.gallery-card { display:block; position:relative; background:#FAFAF7; padding:0; transition:opacity 0.2s; text-decoration:none; color:inherit; }
+.gallery-card.hidden { display:none; }
+
+.card-img { aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.card-img-text { font-size:clamp(16px,2vw,22px); font-weight:700; color:#FAFAF7; opacity:0.7; letter-spacing:0.06em; text-align:center; }
+
+.card-meta { font-family:'Noto Sans SC','PingFang SC',sans-serif; font-size:11px; color:#5A4A3A; opacity:0.5; padding:16px 20px 0; letter-spacing:0.1em; }
+.card-title { font-size:clamp(18px,2vw,22px); font-weight:700; padding:4px 20px 0; letter-spacing:0.04em; }
+.card-tagline { font-family:'Noto Sans SC','PingFang SC',sans-serif; font-size:13px; color:#5A4A3A; opacity:0.6; padding:4px 20px 8px; }
+.card-rating { font-family:'Noto Sans SC',sans-serif; font-size:13px; padding:0 20px 20px; color:#5A4A3A; opacity:0.5; }
+
+/* Footer */
+.site-footer { text-align:center; padding:48px 24px; font-family:'Noto Sans SC','PingFang SC',sans-serif; font-size:12px; color:#5A4A3A; opacity:0.5; letter-spacing:0.08em; }
+.site-footer .store-list { margin-top:16px; max-width:600px; margin-left:auto; margin-right:auto; font-size:11px; opacity:0.6; line-height:2; }
+</style>
+</head>
+<body>
+
+<div class="site-hero">
+  <h1>30 家上海小店<span>弄堂深处的真实面孔 · 没有官网的独立灵魂</span></h1>
+  <div class="timestamp">2026 年 6 月</div>
+</div>
+
+<div class="filters">
+  <div class="filter-section">
+    <div class="filter-label">品类</div>
+    <div class="chip-group" id="category-filters">
+      <button class="chip active" data-filter="category" data-value="all" onclick="resetFilters()">全部 (10)</button>
+      <button class="chip" data-filter="category" data-value="修鞋修包" onclick="toggleFilter(this)">修鞋修包 (1)</button>
+    <button class="chip" data-filter="category" data-value="古着" onclick="toggleFilter(this)">古着 (2)</button>
+    <button class="chip" data-filter="category" data-value="推拿" onclick="toggleFilter(this)">推拿 (1)</button>
+    <button class="chip" data-filter="category" data-value="独立书店" onclick="toggleFilter(this)">独立书店 (1)</button>
+    <button class="chip" data-filter="category" data-value="独立咖啡" onclick="toggleFilter(this)">独立咖啡 (1)</button>
+    <button class="chip" data-filter="category" data-value="理发" onclick="toggleFilter(this)">理发 (1)</button>
+    <button class="chip" data-filter="category" data-value="花店" onclick="toggleFilter(this)">花店 (2)</button>
+    <button class="chip" data-filter="category" data-value="茶馆" onclick="toggleFilter(this)">茶馆 (1)</button>
+    
+    </div>
+  </div>
+  <div class="filter-section">
+    <div class="filter-label">区域</div>
+    <div class="chip-group" id="district-filters">
+      <button class="chip active" data-filter="district" data-value="all" onclick="resetFilters()">全部 (10)</button>
+      <button class="chip" data-filter="district" data-value="徐汇区" onclick="toggleFilter(this)">徐汇区 (2)</button>
+    <button class="chip" data-filter="district" data-value="普陀区" onclick="toggleFilter(this)">普陀区 (1)</button>
+    <button class="chip" data-filter="district" data-value="杨浦区" onclick="toggleFilter(this)">杨浦区 (1)</button>
+    <button class="chip" data-filter="district" data-value="虹口区" onclick="toggleFilter(this)">虹口区 (1)</button>
+    <button class="chip" data-filter="district" data-value="长宁区" onclick="toggleFilter(this)">长宁区 (1)</button>
+    <button class="chip" data-filter="district" data-value="闵行区" onclick="toggleFilter(this)">闵行区 (1)</button>
+    <button class="chip" data-filter="district" data-value="静安区" onclick="toggleFilter(this)">静安区 (2)</button>
+    <button class="chip" data-filter="district" data-value="黄浦区" onclick="toggleFilter(this)">黄浦区 (1)</button>
+    
+    </div>
+  </div>
+  <div class="filter-count" id="filter-count">显示 10 家</div>
+</div>
+
+<div class="gallery" id="gallery">
+  
+    <a href="/01-1984-bookshop/" class="gallery-card" data-category="独立书店" data-district="静安区">
+      <div class="card-img" style="background:#2C3E35;">
+        <span class="card-img-text">1984书坊</span>
+      </div>
+      <div class="card-meta">独立书店 · 愚园路</div>
+      <div class="card-title">1984书坊</div>
+      <div class="card-tagline">梧桐深处十二年的独立书店</div>
+      <div class="card-rating">★ 4.6</div>
+    </a>
+    <a href="/02-barista-coffee/" class="gallery-card" data-category="独立咖啡" data-district="徐汇区">
+      <div class="card-img" style="background:#3D2B1F;">
+        <span class="card-img-text">Barista</span>
+      </div>
+      <div class="card-meta">独立咖啡 · 武康路</div>
+      <div class="card-title">Barista</div>
+      <div class="card-tagline">武康路上保持独立气质的咖啡小店</div>
+      <div class="card-rating">★ 4.4</div>
+    </a>
+    <a href="/03-flower-knows/" class="gallery-card" data-category="花店" data-district="徐汇区">
+      <div class="card-img" style="background:#4A3C42;">
+        <span class="card-img-text">花知晓 Flower Knows</span>
+      </div>
+      <div class="card-meta">花店 · 武康路</div>
+      <div class="card-title">花知晓 Flower Knows</div>
+      <div class="card-tagline">武康路弄堂口的复古花艺工作室</div>
+      <div class="card-rating">★ 4.5</div>
+    </a>
+    <a href="/04-hua-jian-ji/" class="gallery-card" data-category="花店" data-district="静安区">
+      <div class="card-img" style="background:#2D5A3D;">
+        <span class="card-img-text">花间集</span>
+      </div>
+      <div class="card-meta">花店 · 巨鹿路</div>
+      <div class="card-title">花间集</div>
+      <div class="card-tagline">巨鹿路弄堂里的私密花房</div>
+      <div class="card-rating">★ 4.5</div>
+    </a>
+    <a href="/05-shi-guang-vintage/" class="gallery-card" data-category="古着" data-district="长宁区">
+      <div class="card-img" style="background:#4A3A2E;">
+        <span class="card-img-text">时光古着</span>
+      </div>
+      <div class="card-meta">古着 · 愚园路</div>
+      <div class="card-title">时光古着</div>
+      <div class="card-tagline">愚园路深处弄堂的日系古着宝藏</div>
+      <div class="card-rating">★ 4.6</div>
+    </a>
+    <a href="/06-jiu-meng-vintage/" class="gallery-card" data-category="古着" data-district="虹口区">
+      <div class="card-img" style="background:#5C3D2E;">
+        <span class="card-img-text">旧梦古着</span>
+      </div>
+      <div class="card-meta">古着 · 多伦路</div>
+      <div class="card-title">旧梦古着</div>
+      <div class="card-tagline">多伦路最深处的旧时光收藏家</div>
+      <div class="card-rating">★ 4.4</div>
+    </a>
+    <a href="/07-shu-jin-ge-tuina/" class="gallery-card" data-category="推拿" data-district="杨浦区">
+      <div class="card-img" style="background:#2E4057;">
+        <span class="card-img-text">舒筋阁推拿</span>
+      </div>
+      <div class="card-meta">推拿 · 大学路</div>
+      <div class="card-title">舒筋阁推拿</div>
+      <div class="card-tagline">大学路上做了八年的专业推拿</div>
+      <div class="card-rating">★ 4.7</div>
+    </a>
+    <a href="/08-cha-yu-xiao-yin/" class="gallery-card" data-category="茶馆" data-district="普陀区">
+      <div class="card-img" style="background:#3D4A2E;">
+        <span class="card-img-text">茶语小隐</span>
+      </div>
+      <div class="card-meta">茶馆 · 莫干山路</div>
+      <div class="card-title">茶语小隐</div>
+      <div class="card-tagline">M50创意园里的一隅茶香</div>
+      <div class="card-rating">★ 4.6</div>
+    </a>
+    <a href="/09-lao-li-shoe-repair/" class="gallery-card" data-category="修鞋修包" data-district="闵行区">
+      <div class="card-img" style="background:#3A3A3A;">
+        <span class="card-img-text">老李修鞋铺</span>
+      </div>
+      <div class="card-meta">修鞋修包 · 七宝老街</div>
+      <div class="card-title">老李修鞋铺</div>
+      <div class="card-tagline">七宝老街做了二十二年的修鞋匠人</div>
+      <div class="card-rating">★ 4.6</div>
+    </a>
+    <a href="/10-old-shanghai-barber/" class="gallery-card" data-category="理发" data-district="黄浦区">
+      <div class="card-img" style="background:#4A3D30;">
+        <span class="card-img-text">老上海理发店</span>
+      </div>
+      <div class="card-meta">理发 · 老西门</div>
+      <div class="card-title">老上海理发店</div>
+      <div class="card-tagline">老西门三十五年的传统修面手艺</div>
+      <div class="card-rating">★ 4.5</div>
+    </a>
+</div>
+
+<div class="site-footer">
+  30 家小店 · made in Shanghai · 2026
+  <div class="store-list">
+    1984书坊 · Barista · 旧梦古着 · 时光古着 · 老上海理发店 · 老李修鞋铺 · 舒筋阁推拿 · 花知晓 Flower Knows · 花间集 · 茶语小隐
+  </div>
+</div>
+
+<script>
+function toggleFilter(el) {
+  const group = el.dataset.filter;
+  const value = el.dataset.value;
+  document.querySelectorAll(`.chip[${data-filter}=`${group}`]`).forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function resetFilters() {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.chip[data-value="all"]').forEach(c => c.classList.add('active'));
+  applyFilters();
+}
+
+function applyFilters() {
+  const activeCats = [...document.querySelectorAll('#category-filters .chip.active')].map(c => c.dataset.value);
+  const activeDists = [...document.querySelectorAll('#district-filters .chip.active')].map(c => c.dataset.value);
+  const cards = document.querySelectorAll('.gallery-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const cat = card.dataset.category;
+    const dist = card.dataset.district;
+    const catMatch = activeCats.includes('all') || activeCats.includes(cat);
+    const distMatch = activeDists.includes('all') || activeDists.includes(dist);
+    if (catMatch && distMatch) {
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+  document.getElementById('filter-count').textContent = `显示 ${visible} 家`;
+}
+</script>
+
+</body>
+</html>

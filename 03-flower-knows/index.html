@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>花知晓 Flower Knows · 武康路弄堂口的复古花艺工作室</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>花</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.0.18/index.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.0.18/index.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'LXGW WenKai', 'KaiTi', 'STKaiti', serif; color:#1A1A1A; background:#F0E6E0; line-height:1.7; -webkit-font-smoothing:antialiased; }
+img { max-width:100%; display:block; }
+a { color:inherit; text-decoration:none; }
+
+/* Hero */
+.hero { position:relative; width:100%; height:100vh; min-height:600px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#4A3C42; }
+.hero-bg { position:absolute; inset:0; background:#4A3C42; }
+.hero-bg img { width:100%; height:100%; object-fit:cover; opacity:0.35; }
+.hero-overlay { position:absolute; inset:0; background:linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)); }
+.hero-content { position:relative; z-index:2; text-align:center; padding:0 24px; max-width:720px; }
+.hero-title { font-size:clamp(48px,8vw,80px); font-weight:900; letter-spacing:0.06em; color:#F0E6E0; line-height:1.15; }
+.hero-title span { display:block; font-size:clamp(18px,3vw,26px); font-weight:400; letter-spacing:0.12em; margin-top:16px; opacity:0.8; }
+.hero-tag { display:inline-block; margin-top:32px; padding:8px 24px; border:1px solid #F0E6E0; color:#F0E6E0; opacity:0.6; font-size:13px; letter-spacing:0.15em; }
+
+/* Sections */
+.section { padding:64px 24px; max-width:800px; margin:0 auto; }
+.section h2 { font-size:clamp(20px,3vw,28px); font-weight:700; letter-spacing:0.06em; margin-bottom:32px; padding-bottom:16px; border-bottom:1px solid #4A3C4233; }
+
+/* Reviews */
+.reviews { padding:64px 24px; max-width:800px; margin:0 auto; }
+.review-card { padding:24px 0; border-bottom:1px solid #4A3C4215; }
+.review-card:last-child { border-bottom:none; }
+.review-text { font-size:17px; line-height:1.8; color:#1A1A1A; opacity:0.85; }
+.review-meta { font-size:12px; opacity:0.45; margin-top:8px; letter-spacing:0.05em; }
+
+/* Info Card */
+.info-card { background:#4A3C4208; border:1px solid #4A3C4220; border-radius:0; padding:32px 24px; max-width:800px; margin:0 auto; }
+.info-row { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #4A3C4210; font-size:15px; }
+.info-row:last-child { border-bottom:none; }
+.info-label { opacity:0.5; letter-spacing:0.05em; }
+.info-value { text-align:right; }
+
+/* Story section */
+.story-section { max-width:680px; }
+.story-text { font-size:16px; line-height:2; opacity:0.8; margin-bottom:20px; }
+.story-number { font-size:80px; font-weight:300; color:#4A3C42; margin-top:32px; text-align:center; }
+.story-number span { font-size:18px; display:inline-block; margin-left:8px; }
+
+/* Menu grid */
+.menu-grid { display:grid; gap:0; }
+.menu-item { display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid #4A3C4215; font-size:16px; }
+.menu-price { opacity:0.5; font-feature-settings:"tnum"; }
+
+/* Portfolio grid */
+.portfolio-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.portfolio-item { aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:13px; opacity:0.7; letter-spacing:0.05em; }
+
+/* Waterfall */
+.waterfall { display:flex; flex-direction:column; gap:12px; }
+.waterfall-item { padding:20px 24px; border:1px solid #4A3C4220; font-size:15px; }
+
+/* Price list */
+.price-list { }
+.price-row { display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid #4A3C4212; font-size:15px; }
+.price-num { font-feature-settings:"tnum"; opacity:0.6; }
+
+/* Call section */
+.call-section { text-align:center; }
+.call-desc { opacity:0.6; margin-bottom:24px; font-size:14px; }
+.call-big-btn { display:inline-block; font-size:28px; letter-spacing:0.05em; padding:16px 48px; border:1px solid #4A3C42; color:#4A3C42; margin-bottom:16px; }
+.call-hours { font-size:13px; opacity:0.4; }
+
+/* Magazine */
+.magazine-layout { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+@media (max-width:640px) { .magazine-layout { grid-template-columns:1fr; } }
+.magazine-text { font-size:15px; line-height:2; opacity:0.75; margin-bottom:20px; }
+.magazine-quote { font-size:20px; color:#4A3C42; padding:20px 0; border-top:1px solid #4A3C4220; border-bottom:1px solid #4A3C4220; margin-top:20px; text-align:center; font-style:italic; }
+
+/* Map */
+.map-container { max-width:800px; margin:0 auto 64px; padding:0 24px; }
+.map-container iframe { width:100%; height:320px; border:none; }
+
+/* Footer return */
+.return-link { display:block; text-align:center; padding:14px 16px; font-family:inherit; font-size:13px; color:inherit; text-decoration:none; opacity:0.6; background:rgba(0,0,0,0.025); border-top:1px solid rgba(0,0,0,0.06); letter-spacing:0.05em; }
+.return-link:hover { opacity:1; }
+
+/* Mobile bottom bar */
+.mobile-cta { display:none; }
+@media (max-width:767px) {
+  .mobile-cta { display:flex; position:fixed; bottom:0; left:0; right:0; z-index:100; background:#F0E6E0; border-top:1px solid #4A3C4220; }
+  .mobile-cta a { flex:1; text-align:center; padding:14px 0; font-size:14px; letter-spacing:0.06em; color:#4A3C42; }
+  .mobile-cta a:first-child { border-right:1px solid #4A3C4215; }
+  body { padding-bottom:56px; }
+}
+
+/* Responsive fine-tune */
+@media (max-width:640px) {
+  .section { padding:40px 20px; }
+  .hero { min-height:70vh; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-bg">
+    <img src="./hero.jpg" alt="花知晓 Flower Knows" onerror="this.onerror=null;this.src='./hero.svg'" loading="eager">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">花知晓 Flower Knows<span>武康路弄堂口的复古花艺工作室</span></h1>
+    <div class="hero-tag">花店 · 徐汇区 · 武康路</div>
+  </div>
+</header>
+
+
+        <section class="section portfolio-section">
+          <h2>作品精选</h2>
+          <div class="portfolio-grid">
+            <div class="portfolio-item" style="background:#4A3C4222;"><span>花束作品 #1</span></div>
+            <div class="portfolio-item" style="background:#4A3C4233;"><span>花束作品 #2</span></div>
+            <div class="portfolio-item" style="background:#4A3C4244;"><span>花束作品 #3</span></div>
+            <div class="portfolio-item" style="background:#4A3C4222;"><span>花束作品 #4</span></div>
+          </div>
+        </section>
+
+<!-- Reviews -->
+<section class="reviews">
+  <h2>真实点评</h2>
+  
+        <div class="review-card">
+          <div class="review-text">❝弄堂口的花艺工作室，门口总是摆着超美的花束，复古风满满。</div>
+          <div class="review-meta">花与爱丽丝 · 小红书 · 2026-04-06</div>
+        </div>
+        <div class="review-card">
+          <div class="review-text">❝老板娘的花艺审美特别好，每次都能给出惊喜的搭配。</div>
+          <div class="review-meta">Flora_Shanghai · 大众点评 · 2026-03-08</div>
+        </div>
+        <div class="review-card">
+          <div class="review-text">❝价格在武康路这一带算很实在了，买了一束混搭花才58。</div>
+          <div class="review-meta">路过美好 · 大众点评 · 2026-02-12</div>
+        </div>
+</section>
+
+<!-- Info -->
+<section class="info-card">
+  <div class="info-row"><span class="info-label">地址</span><span class="info-value">武康路235号</span></div>
+  <div class="info-row"><span class="info-label">营业时间</span><span class="info-value">09:30-20:00</span></div>
+  <div class="info-row"><span class="info-label">电话</span><span class="info-value"><a href="tel:13765432178" style="text-decoration:underline;text-underline-offset:2px;">13765432178</a></span></div>
+  <div class="info-row"><span class="info-label">评分</span><span class="info-value">★ 4.5 · 4年老店</span></div>
+</section>
+
+<!-- Map -->
+<div class="map-container">
+  <iframe src="https://uri.amap.com/marker?position=121.4395,31.212&name=%E8%8A%B1%E7%9F%A5%E6%99%93%20Flower%20Knows&coordinate=gaode&callnative=0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<!-- Return link -->
+<a href="/" class="return-link">← 返回 30 家小店</a>
+
+<!-- Mobile CTA -->
+<div class="mobile-cta">
+  <a href="tel:13765432178">📞 打电话</a>
+  <a href="https://uri.amap.com/navigation?to=121.4395,31.212,%E8%8A%B1%E7%9F%A5%E6%99%93%20Flower%20Knows&mode=car&coordinate=gaode" target="_blank">🧭 查路线</a>
+</div>
+
+</body>
+</html>
